@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uso Consciente de Medicamentos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9fafc;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #2196f3, #21cbf3);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    header h1 {
+      font-size: 2.8em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+    header button {
+      background-color: white;
+      color: #2196f3;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    header button:hover {
+      background-color: #e3f2fd;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .riscos img, .dicas img {
+      width: 100%;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .riscos h2, .dicas h2, .quiz h2 {
+      color: #1976d2;
+      margin-bottom: 15px;
+    }
+    .dicas ul {
+      list-style: none;
+      padding: 0;
+    }
+    .dicas li {
+      background-color: #e3f2fd;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .quiz button {
+      margin-top: 10px;
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      background-color: #2196f3;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Uso Consciente de Medicamentos</h1>
+    <p>Informação e cuidado salvam vidas. Faça parte dessa campanha!</p>
+    <button onclick="document.getElementById('riscos').scrollIntoView({behavior:'smooth'})">Saiba Mais</button>
+  </header>
+
+  <section id="riscos" class="riscos">
+    <h2>Riscos do Uso Indevido de Medicamentos</h2>
+    <img src="https://images.unsplash.com/photo-1588776814546-77939ecb3f6c?auto=format&fit=crop&w=900&q=60" alt="Remédios diversos">
+    <p>
+      O uso inadequado de medicamentos pode causar reações adversas, intoxicações e até resistência a antibióticos. 
+      Muitas vezes, a automedicação mascara sintomas e atrasa o diagnóstico correto. 
+      É essencial buscar orientação médica e farmacêutica antes de tomar qualquer medicamento.
+    </p>
+  </section>
+
+  <section class="dicas">
+    <h2>Dicas para o Uso Correto</h2>
+    <img src="https://images.unsplash.com/photo-1606813902859-5d96e3fbb104?auto=format&fit=crop&w=900&q=60" alt="Farmacêutico orientando paciente">
+    <ul>
+      <li>💊 Sempre siga a prescrição médica.</li>
+      <li>🕐 Respeite os horários e doses indicadas.</li>
+      <li>🚫 Nunca tome medicamentos indicados por outras pessoas.</li>
+      <li>📦 Guarde os remédios em local seguro e longe do alcance de crianças.</li>
+      <li>♻️ Descarte corretamente medicamentos vencidos.</li>
+    </ul>
+  </section>
+
+  <section class="quiz">
+    <h2>Você usa medicamentos da forma certa?</h2>
+    <p>Responda abaixo e descubra:</p>
+    <button onclick="fazerQuiz()">Começar Quiz</button>
+    <p id="resultado"></p>
+  </section>
+
+  <footer>
+    <p>Campanha Educativa - Uso Consciente de Medicamentos © 2025</p>
+    <p>Desenvolvido por Otávio Souza</p>
+  </footer>
+
+  <script>
+    function fazerQuiz() {
+      const respostas = [
+        confirm('Você sempre lê a bula dos medicamentos?'),
+        confirm('Você evita automedicação?'),
+        confirm('Você segue as orientações do médico corretamente?')
+      ];
+      const acertos = respostas.filter(Boolean).length;
+      const msg = acertos === 3 ? 'Parabéns! Você tem ótimos hábitos de saúde. 🩺' : 'Atenção! Procure melhorar seus hábitos ao usar medicamentos. 💊';
+      document.getElementById('resultado').innerText = msg;
+    }
+  </script>
+</body>
+</html>
